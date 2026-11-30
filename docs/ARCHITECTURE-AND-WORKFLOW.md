@@ -48,7 +48,7 @@ When a Remix PR passes all seven checks (`7/7 PASS`), GitHub `check_suite` / `wo
 
 1. **`E1_INTAKE` -> `E2_EVIDENCE_MAP` -> `E3_REMEDIATION`:** System evidence is mapped against statutory obligations and missing controls are patched via Cookbook Remix PRs.
 2. **`E4_ART14_OVERSIGHT`:** An accredited Partner Chamber (`Role >= 40`) reviews the evidence dossier and signs off under Article 14 human oversight (`@moorage.dev/approvals`).
-3. **`E5_PQC_SEALING` -> `E6_HANDOVER`:** Root Notary countersigns with `Ed25519 + NIST FIPS 204 ML-DSA-65` and issues a Living Passport (`https://vantages.app/showcase/<app_id>`).
+3. **`E5_PQC_SEALING` -> `E6_HANDOVER`:** Root Notary countersigns with `Ed25519 + NIST FIPS 204 ML-DSA-65` and issues a Living Passport at the **Master Sigil Archive** (`https://vantages.app/showcase/<app_id>-sigil`), unified with `/listings/<app_id>` (`SoftwareApplication`), `/roadmap/<app_id>/` (90-day conformity signal), and `/governance?seal=<seal_id>#evidence` (HDFL ledger receipt).
 4. **Runtime Drift (`VOIDED_ON_DRIFT`):** If deployed manifests diverge from the anchored RFC 8785 digest without human re-review, the edge badge fails closed to `VOIDED_ON_DRIFT` until re-verified.
 
 ---

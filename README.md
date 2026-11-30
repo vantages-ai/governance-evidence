@@ -43,10 +43,11 @@ governance-evidence/
    ```bash
    node scripts/verify-governance-evidence.mjs
    ```
-4. **Scan & Remediate:**
+4. **Scan, Install & Remediate:**
    - Run a free live diagnostic at [`https://vantages.app/scan`](https://vantages.app/scan).
+   - Install the sole first-party EmDash Store plugin **`@vantages/acta-seals`** (`r_wrlaqngqttpwu6wv`, free Acta Gate + paid cryptographic Seals) via [`https://vantages.app/plugins/acta-seals`](https://vantages.app/plugins/acta-seals) for self-hosted EmDash CMS deployments.
    - Route detected gaps to [`vantages-ai/acta-remix`](https://github.com/vantages-ai/acta-remix) (`https://vantages.app/bot`) for Cookbook-backed Remix Pull Requests.
-   - Request a **48h AIActs Evidence Review (`EUR 850`)** at [`https://vantages.app/evidence-review`](https://vantages.app/evidence-review) for accredited Chamber Article 14 oversight and dual-signature PQC sealing.
+   - Request a **48h AIActs Evidence Review (`EUR 850`)** at [`https://vantages.app/evidence-review`](https://vantages.app/evidence-review) for Hosted Chamber Article 14 oversight, dual-signature PQC sealing, and a dynamic **Master Sigil Archive** certificate at `https://vantages.app/showcase/<app_id>-sigil`.
 5. **Read Full Documentation:** See [`docs/ARCHITECTURE-AND-WORKFLOW.md`](./docs/ARCHITECTURE-AND-WORKFLOW.md).
 
 ---
