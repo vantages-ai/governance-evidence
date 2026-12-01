@@ -19,11 +19,11 @@
 
 - **`agent.json`** *(validated by [`schemas/agent.v1.schema.json`](../schemas/agent.v1.schema.json))*: Declares `app_id`, `organization`, `canonical_url`, `jurisdictions` (`eu`, `us`, `global`), `risk_tier`, `oversight_mode`, and `approvals_policy`.
 - **`gbom.json`** *(validated by [`schemas/gbom.v1.schema.json`](../schemas/gbom.v1.schema.json))*: Governance Bill of Materials declaring `models`, `datasets`, `mcp_tools`, `negative_fact_disclosures` (`NOT_CHECKED`), and `rfc8785_canonical_sha256`.
-- **`.well-known/poppy.json`**: Discovery descriptor (`schema: "poppy/0.1"`) linking endpoint readiness probes from `https://aiacts.app/scan`.
+- **`.well-known/poppy.json`**: Discovery descriptor (`schema: "poppy/0.1"`) linking endpoint readiness probes from `https://vantages.app/scan`.
 - **`annex-iv/annex-iv-template.md`**: EU AI Act Article 11 & Annex IV + ISO/IEC 42001 technical documentation starter structure.
 - **`risk-assessment/`**: `risk-register-template.json` (`vos.risk_register.v1`) and `adversarial-evaluation-template.md` for Article 9 & NIST AI RMF risk evaluations.
 - **`oversight/article-14-signoff-log.json`**: Structured human oversight register (`vos.art14_oversight_log.v1`) requiring Chamber Reviewer `role_level >= 40`.
-- **`receipts/rfc8785-receipt-example.json`**: Reference receipt structure (`vos.rfc8785_evidence_receipt.v1`) pointing to verification portals (`https://proof.vantages.app` `/seal/<seal_id>` and `/verify/<trace_id>`).
+- **`receipts/rfc8785-receipt-example.json`**: Reference receipt structure (`vos.rfc8785_evidence_receipt.v1`) pointing to public verification portals (`https://vantages.app/governance` and `https://vantages.app/verify/<receipt_id>`).
 - **`.acta/cookbook/` & `evidence/remediation/`**: Standardized target directories populated when Cookbook remediation patches (`vos.acta_cookbook_control.v1`) are applied via [`https://vantages.app/bot`](https://vantages.app/bot).
 
 ---

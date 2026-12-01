@@ -45,17 +45,17 @@ governance-evidence/
    node scripts/verify-governance-evidence.mjs
    ```
 4. **Scan, Install & Remediate:**
-   - Run a free live diagnostic at [`https://aiacts.app/scan`](https://aiacts.app/scan) (or [`https://vantages.app/scan`](https://vantages.app/scan)).
+   - Run a free live diagnostic at [`https://vantages.app/scan`](https://vantages.app/scan).
    - Install the sole first-party EmDash Store plugin **`@vantages/acta-seals`** (`r_wrlaqngqttpwu6wv`, free **Acta Gate** + paid cryptographic Seals) via [`https://vantages.app/plugins/acta-seals`](https://vantages.app/plugins/acta-seals) for self-hosted EmDash CMS deployments.
    - Map detected gaps against the 60 Cookbook Recipes at [`https://vantages.app/docs/category/recipe`](https://vantages.app/docs/category/recipe) and track remediation signals at [`https://vantages.app/bot`](https://vantages.app/bot).
-   - Request a **48h AIActs Evidence Review (`EUR 850`)** at [`https://aiacts.app/evidence-review`](https://aiacts.app/evidence-review) for Hosted Chamber Article 14 oversight, dual-signature PQC sealing, and a **Master Sigil Archive** dossier on [`https://vantages.app/showcase`](https://vantages.app/showcase) (example: [`cloudflare-emdash-kumo-stack-sigil`](https://vantages.app/showcase/cloudflare-emdash-kumo-stack-sigil)).
+   - Request a **48h AIActs Evidence Review (`EUR 850`)** at [`https://vantages.app/pages/evidence-review-48h`](https://vantages.app/pages/evidence-review-48h) for Hosted Chamber Article 14 oversight, dual-signature PQC sealing, and a **Master Sigil Archive** dossier on [`https://vantages.app/showcase`](https://vantages.app/showcase) (example: [`cloudflare-emdash-kumo-stack-sigil`](https://vantages.app/showcase/cloudflare-emdash-kumo-stack-sigil)).
 5. **Read Full Documentation:** See [`docs/ARCHITECTURE-AND-WORKFLOW.md`](./docs/ARCHITECTURE-AND-WORKFLOW.md).
 
 ---
 
 ## Disclosure & Accountability
 
-- **Works without:** External third-party SaaS wallets or mandatory public GitHub account linkage (Shared `Acta Rooms` operate natively on VOS D1 with tamper-evident RFC 8785 receipts verified free of charge on [`https://proof.vantages.app`](https://proof.vantages.app)).
+- **Works without:** External third-party SaaS wallets or mandatory public GitHub account linkage (Shared `Acta Rooms` operate natively on VOS D1 with tamper-evident RFC 8785 receipts verified free of charge on [`https://vantages.app/governance`](https://vantages.app/governance)).
 - **Optional:** Linking a repository created from this template (`client_github_repo`) enables GitHub Actions `checks 7/7` tracking and automated Cookbook remediation workflows.
 - **Requires:** Human steward review (`Role >= 40` / Article 14 oversight) for seal issuance; runtime drift against the anchored RFC 8785 digest switches public badges fail-closed to `VOIDED_ON_DRIFT`.
 

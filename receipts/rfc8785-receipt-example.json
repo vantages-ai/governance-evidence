@@ -7,7 +7,7 @@
   "pqc_algorithm": "Ed25519+ML-DSA-65-NIST-FIPS-204",
   "canonical_digest_algorithm": "RFC8785-SHA256",
   "rfc8785_canonical_sha256": "PENDING_INITIAL_SCAN",
-  "proof_portal_url": "https://proof.vantages.app/seals/PENDING_CHAMBER_SEAL",
+  "proof_portal_url": "https://vantages.app/governance?seal=PENDING_CHAMBER_SEAL#evidence",
   "sigil_badge_url": "https://vantages.app/api/sigil/governance-evidence.svg",
   "anchoring_policy": "Court-admissible receipts for active Shared rooms are anchored in ai-Apps-Studio/vantages-governance-evidence/tenants/<room_id>/receipts/.",
   "negative_fact_disclosures": [
