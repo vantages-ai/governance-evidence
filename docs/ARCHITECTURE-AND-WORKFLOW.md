@@ -1,17 +1,17 @@
 # Architecture & Operational Workflow (`vantages-ai/governance-evidence`)
 
-> **Role in VOS Acta V4:** Your AI System's Verifiable Evidence Dossier Template  
-> **Companion Engine:** [`vantages-ai/acta-remix`](https://github.com/vantages-ai/acta-remix) (The 55-Recipe Remediation & Incident Triage Hub)
+> **Role in VOS & Acta CMS:** Your AI System's Verifiable Evidence Dossier Template & GitHub Site Kit  
+> **Companion Surfaces:** [`@vantages/acta-seals`](https://vantages.app/plugins/acta-seals) & 60 Regulation-Mapped Cookbook Recipes ([`vantages.app/docs/category/recipe`](https://vantages.app/docs/category/recipe) | [`vantages.app/bot`](https://vantages.app/bot))
 
 ---
 
-## 1. Purpose & Audience (`governance-evidence` vs `acta-remix`)
+## 1. Purpose & Audience (`governance-evidence` vs `Acta CMS` & Cookbook)
 
-| Dimension | `vantages-ai/governance-evidence` (This Repository) | `vantages-ai/acta-remix` (Companion Hub) |
+| Dimension | `vantages-ai/governance-evidence` (This Repository) | `Acta CMS` & Cookbook Surfaces (`vantages.app`) |
 | :--- | :--- | :--- |
-| **Role** | Public **starter evidence template** cloned by each AI deployer or project (`Use this template`). | Public **remediation catalog & incident triage hub** linking statutory gaps to deterministic patches. |
-| **Target Audience** | AI Deployers, CTOs, DPOs, CROs, and Compliance Engineers assembling system evidence. | Platform Engineers, Security Auditors, and `emdash-bot` / `Acta Room` reviewers. |
-| **Outputs** | Structured manifests (`agent.json`, `gbom.json`), Annex IV / Art. 9 / Art. 14 records, and `checks 7/7` CI proofs. | 55 canonical Cookbook manifests (`recipes/catalog-55.json`), gap issue templates, and Remix PR workflows. |
+| **Role** | Public **open-source starter evidence template** cloned by each AI deployer or project (`Use this template`). | Hosted control plane, [`@vantages/acta-seals`](https://vantages.app/plugins/acta-seals) EmDash Store plugin, and 60 regulation-mapped Cookbook remediation manifests. |
+| **Target Audience** | AI Deployers, CTOs, DPOs, CROs, and Compliance Engineers assembling system evidence. | Platform Engineers, Security Auditors, and Accredited Chamber (`Role >= 40`) reviewers. |
+| **Outputs** | Structured manifests (`agent.json`, `gbom.json`), Annex IV / Art. 9 / Art. 14 records, and `checks 7/7` CI proofs. | Live diagnostics (`/scan`), Cookbook remediation patches ([`/bot`](https://vantages.app/bot)), Dual PQC Seals, and Living Passports ([`/showcase`](https://vantages.app/showcase)). |
 
 ---
 
@@ -19,12 +19,12 @@
 
 - **`agent.json`** *(validated by [`schemas/agent.v1.schema.json`](../schemas/agent.v1.schema.json))*: Declares `app_id`, `organization`, `canonical_url`, `jurisdictions` (`eu`, `us`, `global`), `risk_tier`, `oversight_mode`, and `approvals_policy`.
 - **`gbom.json`** *(validated by [`schemas/gbom.v1.schema.json`](../schemas/gbom.v1.schema.json))*: Governance Bill of Materials declaring `models`, `datasets`, `mcp_tools`, `negative_fact_disclosures` (`NOT_CHECKED`), and `rfc8785_canonical_sha256`.
-- **`.well-known/poppy.json`**: Discovery descriptor (`schema: "poppy/0.1"`) linking endpoint readiness probes from `https://vantages.app/scan`.
+- **`.well-known/poppy.json`**: Discovery descriptor (`schema: "poppy/0.1"`) linking endpoint readiness probes from `https://aiacts.app/scan`.
 - **`annex-iv/annex-iv-template.md`**: EU AI Act Article 11 & Annex IV + ISO/IEC 42001 technical documentation starter structure.
 - **`risk-assessment/`**: `risk-register-template.json` (`vos.risk_register.v1`) and `adversarial-evaluation-template.md` for Article 9 & NIST AI RMF risk evaluations.
 - **`oversight/article-14-signoff-log.json`**: Structured human oversight register (`vos.art14_oversight_log.v1`) requiring Chamber Reviewer `role_level >= 40`.
-- **`receipts/rfc8785-receipt-example.json`**: Reference receipt structure (`vos.rfc8785_evidence_receipt.v1`) pointing to verification portals (`https://proof.vantages.app/seals/...`).
-- **`.acta/cookbook/` & `evidence/remediation/`**: Standardized target directories populated automatically when [`vantages-ai/acta-remix`](https://github.com/vantages-ai/acta-remix) compiles a Cookbook Remix Pull Request (`vos.acta_cookbook_control.v1`).
+- **`receipts/rfc8785-receipt-example.json`**: Reference receipt structure (`vos.rfc8785_evidence_receipt.v1`) pointing to verification portals (`https://proof.vantages.app` `/seal/<seal_id>` and `/verify/<trace_id>`).
+- **`.acta/cookbook/` & `evidence/remediation/`**: Standardized target directories populated when Cookbook remediation patches (`vos.acta_cookbook_control.v1`) are applied via [`https://vantages.app/bot`](https://vantages.app/bot).
 
 ---
 
@@ -40,15 +40,15 @@ Running `node scripts/verify-governance-evidence.mjs` locally (or via `.github/w
 6. **`CHK-06` (`rfc8785-digest-shape`):** Validates `receipts/rfc8785-receipt-example.json` and computes a live RFC 8785 canonical JSON (JCS) SHA-256 digest over `agent.json` + `gbom.json`.
 7. **`CHK-07` (`zero-secrets-safe-copy`):** Scans repository files to block leaked tokens/private keys and prohibited legal-certification claims.
 
-When a Remix PR passes all seven checks (`7/7 PASS`), GitHub `check_suite` / `workflow_run` telemetry advances the linked ticket on [`https://vantages.app/bot`](https://vantages.app/bot) to **`Ready for Notary Seal`**.
+When a remediation PR passes all seven checks (`7/7 PASS`), GitHub `check_suite` / `workflow_run` telemetry advances the linked ticket on [`https://vantages.app/bot`](https://vantages.app/bot) to **`Ready for Notary Seal`**.
 
 ---
 
 ## 4. Six-Stage Notarial Docket (`E1 .. E6`) & Runtime Drift Interlock
 
-1. **`E1_INTAKE` -> `E2_EVIDENCE_MAP` -> `E3_REMEDIATION`:** System evidence is mapped against statutory obligations and missing controls are patched via Cookbook Remix PRs.
-2. **`E4_ART14_OVERSIGHT`:** An accredited Partner Chamber (`Role >= 40`) reviews the evidence dossier and signs off under Article 14 human oversight (`@moorage.dev/approvals`).
-3. **`E5_PQC_SEALING` -> `E6_HANDOVER`:** Root Notary countersigns with `Ed25519 + NIST FIPS 204 ML-DSA-65` and issues a Living Passport at the **Master Sigil Archive** (`https://vantages.app/showcase/<app_id>-sigil`), unified with `/listings/<app_id>` (`SoftwareApplication`), `/roadmap/<app_id>/` (90-day conformity signal), and `/governance?seal=<seal_id>#evidence` (HDFL ledger receipt).
+1. **`E1_INTAKE` -> `E2_EVIDENCE_MAP` -> `E3_REMEDIATION`:** System evidence is mapped against statutory obligations and missing controls are patched via Cookbook remediation PRs.
+2. **`E4_ART14_OVERSIGHT`:** An accredited Partner Chamber (`Role >= 40`) reviews the evidence dossier and signs off under Article 14 human oversight.
+3. **`E5_PQC_SEALING` -> `E6_HANDOVER`:** Root Notary countersigns with `Ed25519 + NIST FIPS 204 ML-DSA-65` and issues a Living Passport at the **Master Sigil Archive** (`https://vantages.app/showcase/<app_id>-sigil`), unified with `/listings/<app_id>` (`SoftwareApplication`), `/governance/signals` (90-day conformity signals), and `/governance?seal=<seal_id>#evidence` (HDFL ledger receipt).
 4. **Runtime Drift (`VOIDED_ON_DRIFT`):** If deployed manifests diverge from the anchored RFC 8785 digest without human re-review, the edge badge fails closed to `VOIDED_ON_DRIFT` until re-verified.
 
 ---
