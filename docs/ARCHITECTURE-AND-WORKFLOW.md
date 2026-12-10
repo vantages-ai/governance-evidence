@@ -1,7 +1,7 @@
 # Architecture & Operational Workflow (`vantages-ai/governance-evidence`)
 
 > **Role in VOS & Acta CMS:** Your AI System's Verifiable Evidence Dossier Template & GitHub Site Kit  
-> **Companion Surfaces:** [`@vantages/acta-seals`](https://vantages.app/plugins/acta-seals) & 60 Regulation-Mapped Cookbook Recipes ([`vantages.app/docs/category/recipe`](https://vantages.app/docs/category/recipe) | [`vantages.app/bot`](https://vantages.app/bot))
+> **Companion Surfaces:** [`vantages-ai/acta-emdash-plugins`](https://github.com/vantages-ai/acta-emdash-plugins) ([`acta-seals`](https://vantages.app/plugins/acta-seals), [`acta-radar`](https://vantages.app/plugins/acta-radar), [`acta-steward`](https://vantages.app/plugins/acta-steward), [`acta-remix`](https://vantages.app/plugins/acta-remix), [`acta-calculators`](https://vantages.app/plugins/acta-calculators)), [5-Pillar Suite Guide](https://vantages.app/docs/guide-acta-5-pillar-emdash-governance-plugin-suite) & 60 Regulation-Mapped Cookbook Recipes ([`vantages.app/docs/category/recipe`](https://vantages.app/docs/category/recipe) | [`vantages.app/bot`](https://vantages.app/bot))
 
 ---
 
@@ -9,7 +9,7 @@
 
 | Dimension | `vantages-ai/governance-evidence` (This Repository) | `Acta CMS` & Cookbook Surfaces (`vantages.app`) |
 | :--- | :--- | :--- |
-| **Role** | Public **open-source starter evidence template** cloned by each AI deployer or project (`Use this template`). | Hosted control plane, [`@vantages/acta-seals`](https://vantages.app/plugins/acta-seals) EmDash Store plugin, and 60 regulation-mapped Cookbook remediation manifests. |
+| **Role** | Public **open-source starter evidence template** cloned by each AI deployer or project (`Use this template`). | Hosted control plane, the 5 first-party [`vantages-ai/acta-emdash-plugins`](https://github.com/vantages-ai/acta-emdash-plugins) extensions ([`acta-seals`](https://vantages.app/plugins/acta-seals), [`acta-radar`](https://vantages.app/plugins/acta-radar), [`acta-steward`](https://vantages.app/plugins/acta-steward), [`acta-remix`](https://vantages.app/plugins/acta-remix), [`acta-calculators`](https://vantages.app/plugins/acta-calculators)), and 60 regulation-mapped Cookbook remediation manifests. |
 | **Target Audience** | AI Deployers, CTOs, DPOs, CROs, and Compliance Engineers assembling system evidence. | Platform Engineers, Security Auditors, and Accredited Chamber (`Role >= 40`) reviewers. |
 | **Outputs** | Structured manifests (`agent.json`, `gbom.json`), Annex IV / Art. 9 / Art. 14 records, and `checks 7/7` CI proofs. | Live diagnostics (`/scan`), Cookbook remediation patches ([`/bot`](https://vantages.app/bot)), Dual PQC Seals, and Living Passports ([`/showcase`](https://vantages.app/showcase)). |
 
