@@ -1,7 +1,7 @@
 # Architecture & Operational Workflow (`vantages-ai/governance-evidence`)
 
-> **Role in VOS & Acta CMS:** Your AI System's Verifiable Evidence Dossier Template & GitHub Site Kit  
-> **Companion Surfaces:** [`vantages-ai/acta-emdash-plugins`](https://github.com/vantages-ai/acta-emdash-plugins) ([`acta-seals`](https://vantages.app/plugins/acta-seals), [`acta-radar`](https://vantages.app/plugins/acta-radar), [`acta-steward`](https://vantages.app/plugins/acta-steward), [`acta-remix`](https://vantages.app/plugins/acta-remix), [`acta-calculators`](https://vantages.app/plugins/acta-calculators)), [5-Pillar Suite Guide](https://vantages.app/docs/guide-acta-5-pillar-emdash-governance-plugin-suite) & 60 Regulation-Mapped Cookbook Recipes ([`vantages.app/docs/category/recipe`](https://vantages.app/docs/category/recipe) | [`vantages.app/bot`](https://vantages.app/bot))
+> **Role in VOS & Acta CMS:** Your AI System's Verifiable Evidence Dossier Template & GitHub Site Kit ([`site-kit/`](../site-kit/README.md))  
+> **Companion Surfaces:** [`vantages-ai/acta-emdash-plugins`](https://github.com/vantages-ai/acta-emdash-plugins) ([`acta-seals` `1.10.4`](https://vantages.app/plugins/acta-seals), [`acta-radar` `1.9.2`](https://vantages.app/plugins/acta-radar), [`acta-steward` `1.9.1`](https://vantages.app/plugins/acta-steward), [`acta-remix` `1.9.0`](https://vantages.app/plugins/acta-remix), [`acta-calculators` `1.9.0`](https://vantages.app/plugins/acta-calculators)), [`vantages.app/demos`](https://vantages.app/demos) (`One Repo, Three Doors`), [5-Pillar Suite Guide](https://vantages.app/docs/guide-acta-5-pillar-emdash-governance-plugin-suite) & 60 Regulation-Mapped Cookbook Recipes ([`vantages.app/docs/category/recipe`](https://vantages.app/docs/category/recipe) | [`vantages.app/bot`](https://vantages.app/bot))
 
 ---
 

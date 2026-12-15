@@ -1,0 +1,100 @@
+/* site-kit/src/styles/acta-kit.css
+ * Pure Kumo-aligned dark surface design tokens for Vantages Governance Evidence Site Kit.
+ * Zero external runtime CSS dependencies. Pure 7-bit ASCII.
+ */
+:root {
+  --kumo-bg: #151414;
+  --kumo-surface: #1c1b1a;
+  --kumo-border: #302e2d;
+  --kumo-text: #f0e3de;
+  --kumo-muted: #a69994;
+  --kumo-brand: #f6821f;
+  --kumo-emerald: #10b981;
+  --kumo-danger: #e53e3e;
+  --kumo-amber: #f59e0b;
+}
+
+.acta-kit-shell {
+  background: var(--kumo-bg);
+  color: var(--kumo-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  padding: 2rem 1.25rem;
+}
+
+.acta-kit-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.acta-kit-card {
+  background: var(--kumo-surface);
+  border: 1px solid var(--kumo-border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.acta-kit-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.acta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid var(--kumo-border);
+}
+
+.acta-badge-sealed {
+  color: var(--kumo-emerald);
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.acta-badge-voided {
+  color: var(--kumo-danger);
+  border-color: rgba(229, 62, 62, 0.55);
+  background: rgba(229, 62, 62, 0.14);
+}
+
+.acta-badge-pending {
+  color: var(--kumo-amber);
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.acta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.acta-btn-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--kumo-brand);
+  color: #151414;
+  font-weight: 700;
+  padding: 0.55rem 0.95rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.acta-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--kumo-text);
+  border: 1px solid var(--kumo-border);
+  padding: 0.55rem 0.95rem;
+  border-radius: 6px;
+  text-decoration: none;
+}

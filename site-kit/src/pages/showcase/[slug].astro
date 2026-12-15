@@ -1,0 +1,29 @@
+---
+import "../../styles/acta-kit.css";
+import ActaSealBadge from "../../components/sigils/ActaSealBadge.astro";
+import { sanitizeSafeKitSlug } from "../../lib/acta-kit";
+
+const slug = sanitizeSafeKitSlug(Astro.params.slug, "vos-acta-execution-mcp");
+const badgeUrl = `https://sigil.aiacts.app/api/sigil/${slug}.svg`;
+const markdownSnippet = `[![Acta Verified](${badgeUrl})](https://vantages.app/passport/${slug})`;
+---
+
+<html lang="en" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sigil Passport {slug} | Evidence Site Kit</title>
+  </head>
+  <body class="acta-kit-shell">
+    <main class="acta-kit-container">
+      <section class="acta-kit-card">
+        <span class="acta-kit-mono" style="color:var(--kumo-brand);">5-ID PASSPORT INSPECTOR (/showcase/{slug})</span>
+        <h1 style="margin:0.4rem 0;">{slug}</h1>
+        <ActaSealBadge appId={slug} sealStatus="SEALED_ACTIVE" verifyUrl={badgeUrl} />
+        <p style="color:var(--kumo-muted);margin-top:0.85rem;">
+          README Markdown Snippet:
+        </p>
+        <pre class="acta-kit-mono" style="overflow:auto;padding:0.75rem;background:#151414;border:1px solid #302E2D;border-radius:6px;">{markdownSnippet}</pre>
+      </section>
+    </main>
+  </body>
+</html>

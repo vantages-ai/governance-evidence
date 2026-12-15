@@ -1,0 +1,41 @@
+---
+import "../../styles/acta-kit.css";
+import ActaLicenseBanner from "../../components/sigils/ActaLicenseBanner.astro";
+import { ACTA_EDITION_TIERS, STATIC_ACTA_REGISTRY_IDS } from "../../lib/acta-kit";
+---
+
+<html lang="en" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Governance Stack & Registry Bundles | Evidence Site Kit</title>
+  </head>
+  <body class="acta-kit-shell">
+    <main class="acta-kit-container">
+      <section class="acta-kit-card">
+        <span class="acta-kit-mono" style="color:var(--kumo-brand);">EVIDENCE GOVERNANCE CONSOLE (/governance)</span>
+        <h1 style="margin:0.4rem 0;">Official EmDash Registry Plugins & Tiers</h1>
+        <p style="color:var(--kumo-muted);">
+          Connect an Enterprise emsk_ent_* key or deploy with native build.emdashcms.com and checks 7/7 CI gates.
+        </p>
+      </section>
+      <ActaLicenseBanner />
+      <section class="acta-grid">
+        {ACTA_EDITION_TIERS.map((tier) => (
+          <div class="acta-kit-card" data-tier={tier.id}>
+            <div class="acta-kit-mono" style="color:var(--kumo-brand);">{tier.priceEur} EUR / {tier.creditsIncluded} Cr</div>
+            <h2 style="margin:0.4rem 0;font-size:1.05rem;">{tier.name}</h2>
+            <p style="margin:0;color:var(--kumo-muted);font-size:0.9rem;">{tier.summary}</p>
+          </div>
+        ))}
+      </section>
+      <section class="acta-kit-card">
+        <h2 style="margin-top:0;">5 Flat Official EmDash Registry Plugins</h2>
+        <ul class="acta-kit-mono" style="font-size:0.88rem;line-height:1.7;">
+          {Object.entries(STATIC_ACTA_REGISTRY_IDS).map(([slug, rid]) => (
+            <li>@vantages/{slug} -&gt; {rid}</li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

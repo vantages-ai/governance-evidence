@@ -1,0 +1,48 @@
+---
+import { sanitizeSafeHref, sanitizeSafeKitSlug } from "../../lib/acta-kit";
+
+export interface Props {
+  appId: string;
+  sealStatus?: "SEALED_ACTIVE" | "VOIDED_ON_DRIFT" | "PENDING_ART14_APPROVAL" | "DRAFT_UNSEALED";
+  sealId?: string;
+  verifyUrl?: string;
+}
+
+const {
+  appId,
+  sealStatus = "SEALED_ACTIVE",
+  sealId = "SEAL-STARTER-DEMO",
+  verifyUrl,
+} = Astro.props;
+
+const safeAppId = sanitizeSafeKitSlug(appId);
+const defaultVerifyUrl = `https://sigil.aiacts.app/api/sigil/${encodeURIComponent(safeAppId)}.svg`;
+const safeVerifyUrl = sanitizeSafeHref(verifyUrl ?? defaultVerifyUrl, defaultVerifyUrl);
+
+const badgeClass =
+  sealStatus === "VOIDED_ON_DRIFT"
+    ? "acta-badge acta-badge-voided"
+    : sealStatus === "SEALED_ACTIVE"
+      ? "acta-badge acta-badge-sealed"
+      : "acta-badge acta-badge-pending";
+
+const badgeText =
+  sealStatus === "VOIDED_ON_DRIFT"
+    ? "REVOKED / VOIDED ON DRIFT"
+    : sealStatus === "SEALED_ACTIVE"
+      ? "SEALED ACTIVE (7/7)"
+      : sealStatus;
+---
+
+<span class={badgeClass} data-app-id={safeAppId} data-seal-id={sealId}>
+  <span>{badgeText}</span>
+  <a
+    href={safeVerifyUrl}
+    target="_blank"
+    rel="noopener"
+    class="acta-kit-mono"
+    style="color: inherit; text-decoration: underline; margin-left: 0.35rem;"
+  >
+    [{sealId}]
+  </a>
+</span>

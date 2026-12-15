@@ -1,0 +1,195 @@
+---
+/**
+ * site-kit/src/components/steward/ActaAskAiWidget.astro
+ * STAGE-SEN-605 (P2-S2): Native Kumo dark-mode Ask AI modal portal (`Cmd/Ctrl+J`)
+ * wired to `@vantages/acta-steward` (`POST /_emdash/api/plugins/acta-steward/ask`).
+ * Pure 7-bit ASCII, semantic Kumo tokens only, zero third-party SaaS scripts.
+ */
+interface Props {
+  label?: string;
+  placeholder?: string;
+  shortcut?: string;
+  pluginBaseUrl?: string;
+  class?: string;
+}
+
+const {
+  label = 'Ask Steward',
+  placeholder = 'Ask about EU AI Act obligations, seals, or Governance CMS...',
+  shortcut = 'j',
+  pluginBaseUrl = '/_emdash/api/plugins/r_ieznhgeueemaotfd',
+  class: className = '',
+} = Astro.props;
+---
+
+<acta-ask-ai-widget
+  class={className}
+  data-api-base={pluginBaseUrl}
+  data-shortcut={shortcut.toLowerCase()}
+  data-mode="dark"
+>
+  <button
+    type="button"
+    aria-haspopup="dialog"
+    data-acta-ask-trigger
+    class="inline-flex items-center gap-2 rounded-lg border border-kumo-line bg-kumo-elevated px-3 py-1.5 text-sm font-semibold text-kumo-default transition-colors hover:border-kumo-brand hover:text-kumo-brand"
+  >
+    <span aria-hidden="true" class="text-kumo-brand">*</span>
+    <span>{label}</span>
+    <kbd
+      data-acta-ask-shortcut={shortcut.toUpperCase()}
+      class="rounded border border-kumo-hairline bg-kumo-base px-1.5 py-0.5 text-xs text-kumo-subtle"
+    >
+      Ctrl+{shortcut.toUpperCase()}
+    </kbd>
+  </button>
+
+  <dialog
+    data-acta-ask-dialog
+    data-mode="dark"
+    class="isolate w-full max-w-xl rounded-xl border border-kumo-line bg-kumo-elevated p-4 text-kumo-default shadow-xl backdrop:bg-black/60"
+  >
+    <div class="flex items-center justify-between border-b border-kumo-hairline pb-3">
+      <div>
+        <h2 class="text-base font-semibold text-kumo-strong">Acta Steward Ask AI</h2>
+        <p class="text-xs text-kumo-subtle">Cited EmDash CMS governance answers (RFC 8785 digest).</p>
+      </div>
+      <button
+        type="button"
+        data-acta-ask-close
+        aria-label="Close Ask Steward dialog"
+        class="rounded-md border border-kumo-line bg-kumo-base px-2.5 py-1 text-xs font-semibold text-kumo-subtle hover:text-kumo-default"
+      >
+        Esc
+      </button>
+    </div>
+
+    <form data-acta-ask-form class="mt-3 flex gap-2">
+      <input
+        type="text"
+        name="query"
+        required
+        placeholder={placeholder}
+        class="flex-1 rounded-lg border border-kumo-line bg-kumo-base px-3 py-2 text-sm text-kumo-default placeholder:text-kumo-inactive focus:border-kumo-brand focus:outline-none"
+      />
+      <button
+        type="submit"
+        class="rounded-lg border border-kumo-brand bg-kumo-base px-4 py-2 text-sm font-semibold text-kumo-brand hover:bg-kumo-tint"
+      >
+        Ask
+      </button>
+    </form>
+
+    <div data-acta-ask-status class="mt-2 text-xs text-kumo-subtle"></div>
+    <div
+      data-acta-ask-output
+      class="mt-3 hidden space-y-2 rounded-lg border border-kumo-hairline bg-kumo-base p-3 text-sm text-kumo-default"
+    ></div>
+  </dialog>
+</acta-ask-ai-widget>
+
+<script is:inline>
+  (function () {
+    if (customElements.get('acta-ask-ai-widget')) return;
+    class ActaAskAiWidget extends HTMLElement {
+      connectedCallback() {
+        var apiBase = this.getAttribute('data-api-base') || '/_emdash/api/plugins/r_ieznhgeueemaotfd';
+        var shortcutKey = (this.getAttribute('data-shortcut') || 'j').toLowerCase();
+        var trigger = this.querySelector('[data-acta-ask-trigger]');
+        var dialog = this.querySelector('[data-acta-ask-dialog]');
+        if (!dialog || !(dialog instanceof HTMLDialogElement)) return;
+        this._dialog = dialog;
+        if (this._ac) this._ac.abort();
+        this._ac = typeof AbortController === 'function' ? new AbortController() : null;
+        if (dialog.parentElement !== document.body) {
+          document.body.append(dialog);
+        }
+        var closeBtn = dialog.querySelector('[data-acta-ask-close]');
+        var form = dialog.querySelector('[data-acta-ask-form]');
+        var statusEl = dialog.querySelector('[data-acta-ask-status]');
+        var outEl = dialog.querySelector('[data-acta-ask-output]');
+
+        var kbd = this.querySelector('[data-acta-ask-shortcut]');
+        if (kbd && /Mac|iPhone|iPad/i.test(navigator.userAgent)) {
+          kbd.textContent = 'Cmd+' + shortcutKey.toUpperCase();
+        }
+
+        function openDialog() {
+          if (!dialog.open) dialog.showModal();
+          var input = form && form.querySelector('input[name="query"]');
+          if (input) input.focus();
+        }
+
+        if (trigger) trigger.addEventListener('click', openDialog);
+        if (closeBtn) closeBtn.addEventListener('click', function () { dialog.close(); });
+        window.addEventListener('keydown', function (ev) {
+          if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === shortcutKey) {
+            ev.preventDefault();
+            openDialog();
+          }
+        }, this._ac ? { signal: this._ac.signal } : undefined);
+
+        fetch(apiBase + '/widget-config').then(function (r) { return r.ok ? r.json() : null; }).then(function (cfg) {
+          var payload = cfg && cfg.data ? cfg.data : cfg;
+          if (payload && payload.enabled === false && statusEl) {
+            statusEl.textContent = 'Public Ask AI is currently disabled in Steward settings.';
+          }
+        }).catch(function () {});
+
+        if (form) {
+          form.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var q = String((new FormData(form)).get('query') || '').trim();
+            if (!q) return;
+            if (statusEl) statusEl.textContent = 'Querying cited governance index...';
+            fetch(apiBase + '/ask', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ query: q }),
+            })
+              .then(function (res) { return res.json(); })
+              .then(function (raw) {
+                var data = raw && raw.data ? raw.data : raw;
+                if (!outEl) return;
+                outEl.classList.remove('hidden');
+                var cites = Array.isArray(data && data.citations) ? data.citations : [];
+                var esc = function (s) {
+                  return String(s == null ? '' : s)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+                };
+                var citeHtml = cites.map(function (c) {
+                  var rawUrl = String((c && c.url) || '').trim();
+                  var safeUrl = /^(?:https:\/\/|\/)/i.test(rawUrl) ? rawUrl : '#';
+                  return '<li><a class="text-kumo-brand underline" href="' + esc(safeUrl) + '">' + esc(c.title) + '</a></li>';
+                }).join('');
+                outEl.innerHTML =
+                  '<div class="font-semibold text-kumo-strong">' + esc((data && data.mode) || 'cited') + '</div>' +
+                  '<pre class="whitespace-pre-wrap text-sm text-kumo-default">' + esc((data && data.answer) || 'No answer.') + '</pre>' +
+                  (citeHtml ? '<ul class="list-disc pl-5 text-xs text-kumo-subtle">' + citeHtml + '</ul>' : '') +
+                  '<div class="text-xs text-kumo-subtle">RFC 8785 Digest: ' + esc((data && data.rfc8785RetrievalDigest) || 'n/a') + '</div>' +
+                  '<div class="text-xs text-kumo-inactive">' + esc((data && data.disclaimer) || '') + '</div>';
+                if (statusEl) statusEl.textContent = 'Completed (0 Cr).';
+              })
+              .catch(function () {
+                if (statusEl) statusEl.textContent = 'Unable to reach Acta Steward /ask endpoint.';
+              });
+          });
+        }
+      }
+      disconnectedCallback() {
+        if (this._ac) {
+          this._ac.abort();
+          this._ac = null;
+        }
+        if (this._dialog && this._dialog.parentElement === document.body) {
+          this._dialog.remove();
+        }
+      }
+    }
+    customElements.define('acta-ask-ai-widget', ActaAskAiWidget);
+  })();
+</script>

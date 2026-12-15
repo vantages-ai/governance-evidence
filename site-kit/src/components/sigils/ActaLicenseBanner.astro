@@ -1,0 +1,28 @@
+---
+import { buildEnterpriseSeedUpgradeHint } from "../../lib/acta-kit";
+
+export interface Props {
+  hasLicenseKey?: boolean;
+  bundleId?: string;
+}
+
+const { hasLicenseKey = false, bundleId = "r_wrlaqngqttpwu6wv" } = Astro.props;
+const message = buildEnterpriseSeedUpgradeHint(hasLicenseKey);
+---
+
+<section class="acta-kit-card" style="border-color:rgba(246,130,31,0.45);" data-testid="acta-license-banner">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+    <div>
+      <strong style="color:var(--kumo-brand);">Acta Governance Evidence License Status</strong>
+      <p style="margin:0.35rem 0 0 0;color:var(--kumo-muted);font-size:0.9rem;">{message}</p>
+    </div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+      <a class="acta-btn-brand" href={`/_emdash/api/plugins/${bundleId}/settings`}>
+        Configure emsk_* Key
+      </a>
+      <a class="acta-btn-ghost" href="https://build.emdashcms.com" target="_blank" rel="noopener">
+        Open build.emdashcms.com
+      </a>
+    </div>
+  </div>
+</section>

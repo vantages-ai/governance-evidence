@@ -1,0 +1,44 @@
+---
+import "../../styles/acta-kit.css";
+import SigilCard from "../../components/sigils/SigilCard.astro";
+import seedData from "../../../.emdash/acta-governance-seed.json";
+import { fetchReadOnlyGovernanceCatalog, sanitizeSafeHref, sanitizeSafeKitSlug } from "../../lib/acta-kit";
+
+const liveCatalog = await fetchReadOnlyGovernanceCatalog("https://vantages.app", "sigils");
+const entries = liveCatalog.ok && liveCatalog.items.length > 0 ? liveCatalog.items : seedData.collections.sigils;
+---
+
+<html lang="en" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sigils Showcase | Evidence Site Kit</title>
+  </head>
+  <body class="acta-kit-shell">
+    <main class="acta-kit-container">
+      <section class="acta-kit-card">
+        <span class="acta-kit-mono" style="color:var(--kumo-brand);">SHOWCASE DIRECTORY (/showcase)</span>
+        <h1 style="margin:0.4rem 0;">Verified AI Passports & Sigil Cards</h1>
+        <p style="color:var(--kumo-muted);">
+          Clicking a card title opens the governed application directly. Click Inspect Sigil Passport for badge embed details.
+        </p>
+      </section>
+      <section class="acta-grid">
+        {entries.slice(0, 12).map((row: any) => {
+          const appId = sanitizeSafeKitSlug(row.app_id || row.slug, "vos-acta-execution-mcp");
+          const fallbackUrl = `https://vantages.app/passport/${encodeURIComponent(appId)}`;
+          const safeStory = row.story_url ? sanitizeSafeHref(row.story_url, "") : "";
+          return (
+            <SigilCard
+              appId={appId}
+              title={String(row.title || appId)}
+              url={sanitizeSafeHref(row.url ?? fallbackUrl, fallbackUrl)}
+              sealId={String(row.seal_id || "SEAL-STARTER-DEMO-001")}
+              sealStatus={(row.notary_status as any) || "SEALED_ACTIVE"}
+              storyUrl={safeStory || undefined}
+            />
+          );
+        })}
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+---
+import { resolveHalftoneSeedDots, sanitizeSafeHref, sanitizeSafeKitSlug } from "../../lib/acta-kit";
+import ActaSealBadge from "./ActaSealBadge.astro";
+
+export interface Props {
+  appId: string;
+  title: string;
+  url: string;
+  description?: string;
+  storyUrl?: string;
+  sealId?: string;
+  sealStatus?: "SEALED_ACTIVE" | "VOIDED_ON_DRIFT" | "PENDING_ART14_APPROVAL" | "DRAFT_UNSEALED";
+}
+
+const {
+  appId,
+  title,
+  url,
+  description = "Verifiable AI application governed with RFC 8785 evidence manifests.",
+  storyUrl,
+  sealId = "SEAL-STARTER-DEMO",
+  sealStatus = "SEALED_ACTIVE",
+} = Astro.props;
+
+const safeAppId = sanitizeSafeKitSlug(appId);
+const safeUrl = sanitizeSafeHref(url, "#");
+const safeStoryUrl = storyUrl ? sanitizeSafeHref(storyUrl, "") : "";
+const dots = resolveHalftoneSeedDots(safeAppId);
+---
+
+<article class="acta-kit-card" data-testid={`sigil-card-${safeAppId}`}>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+    <svg width="108" height="72" viewBox="0 0 108 72" aria-hidden="true">
+      <rect x="0" y="0" width="108" height="72" rx="8" fill="#151414" stroke="#302E2D" />
+      {dots.map((d) => (
+        <circle cx={d.cx} cy={d.cy} r={d.r} fill={sealStatus === "VOIDED_ON_DRIFT" ? "#e53e3e" : "#F6821F"} fill-opacity={d.o} />
+      ))}
+    </svg>
+    <div style="flex:1;min-width:0;">
+      <h3 style="margin:0 0 0.35rem 0;font-size:1.05rem;">
+        <a href={safeUrl} target="_blank" rel="noopener" style="color:var(--kumo-text);text-decoration:none;">
+          {title}
+        </a>
+      </h3>
+      <ActaSealBadge appId={safeAppId} sealId={sealId} sealStatus={sealStatus} />
+    </div>
+  </div>
+  <p style="margin:0.8rem 0;color:var(--kumo-muted);font-size:0.9rem;">{description}</p>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;font-size:0.85rem;">
+    <a href={`/showcase/${encodeURIComponent(safeAppId)}`} style="color:var(--kumo-brand);">Inspect Sigil Passport</a>
+    {storyUrl && safeStoryUrl && (
+      <a href={safeStoryUrl} style="color:var(--kumo-text);">Read the story</a>
+    )}
+  </div>
+</article>

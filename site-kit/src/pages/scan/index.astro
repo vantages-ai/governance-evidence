@@ -1,0 +1,51 @@
+---
+import "../../styles/acta-kit.css";
+import ActaLicenseBanner from "../../components/sigils/ActaLicenseBanner.astro";
+import seedData from "../../../.emdash/acta-governance-seed.json";
+import { fetchReadOnlyGovernanceCatalog, sanitizeSafeKitSlug } from "../../lib/acta-kit";
+
+const liveCatalog = await fetchReadOnlyGovernanceCatalog("https://vantages.app", "listings");
+const displayItems = liveCatalog.ok && liveCatalog.items.length > 0 ? liveCatalog.items : seedData.collections.listings;
+---
+
+<html lang="en" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Acta Readiness Scan | Evidence Site Kit</title>
+  </head>
+  <body class="acta-kit-shell">
+    <main class="acta-kit-container">
+      <section class="acta-kit-card">
+        <span class="acta-kit-mono" style="color:var(--kumo-brand);">1-CLICK READINESS SCAN (/scan)</span>
+        <h1 style="margin:0.4rem 0;">Scan an AI Application Manifest</h1>
+        <p style="color:var(--kumo-muted);">
+          Inspect EU AI Act Article 9/14/15 controls and RFC 8785 evidence manifests before sealing.
+        </p>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.75rem;">
+          <a class="acta-btn-brand" href="/scan/vos-acta-execution-mcp">Open Sample Dossier</a>
+          <a class="acta-btn-ghost" href="/bot">Remediation Board (/bot)</a>
+          <a class="acta-btn-ghost" href="/showcase">Sigils Showcase (/showcase)</a>
+        </div>
+      </section>
+      <ActaLicenseBanner />
+      <section class="acta-kit-card">
+        <h2 style="margin-top:0;">Starter Inventory ({displayItems.length} entries, source: {liveCatalog.source})</h2>
+        <ul>
+          {displayItems.slice(0, 6).map((row: any) => {
+            const safeScanSlug = sanitizeSafeKitSlug(row.slug || row.id, "vos-acta-execution-mcp");
+            return (
+              <li>
+                <a href={`/scan/${encodeURIComponent(safeScanSlug)}`} style="color:var(--kumo-text);">
+                  {row.title || safeScanSlug}
+                </a>
+                <span class="acta-kit-mono" style="color:var(--kumo-muted);margin-left:0.5rem;">
+                  [{row.notary_status || "SEALED_ACTIVE"}]
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

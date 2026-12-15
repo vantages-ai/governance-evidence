@@ -1,0 +1,30 @@
+---
+import "../../styles/acta-kit.css";
+import ActaSealBadge from "../../components/sigils/ActaSealBadge.astro";
+import { sanitizeSafeKitSlug } from "../../lib/acta-kit";
+
+const scanId = sanitizeSafeKitSlug(Astro.params.scanId, "vos-acta-execution-mcp");
+---
+
+<html lang="en" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Scan Dossier {scanId} | Evidence Site Kit</title>
+  </head>
+  <body class="acta-kit-shell">
+    <main class="acta-kit-container">
+      <section class="acta-kit-card">
+        <span class="acta-kit-mono" style="color:var(--kumo-brand);">SCAN DOSSIER ({scanId})</span>
+        <h1 style="margin:0.4rem 0;">{scanId}</h1>
+        <ActaSealBadge appId={scanId} sealStatus="SEALED_ACTIVE" />
+        <p style="color:var(--kumo-muted);margin-top:0.75rem;">
+          5-ID Binding verified with checks 7/7 governance gate and zero-debit drift interlock.
+        </p>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.75rem;">
+          <a class="acta-btn-brand" href={`/showcase/${scanId}`}>Inspect Sigil Passport</a>
+          <a class="acta-btn-ghost" href="/bot">Open Remediation Queue</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

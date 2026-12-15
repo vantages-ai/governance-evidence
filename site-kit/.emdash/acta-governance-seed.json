@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "acta-governance-seed.v1",
+  "seedProfile": "OPEN_SOURCE_STARTER_MAX_3_ROWS",
+  "note": "Minimal 3-row starter seed for GitHub Clone & Deploy. Production 2,776+ AI entities hydrate on upgrade via POST /api/seal/hydrate-corpus with an active emsk_ent_* Enterprise key.",
+  "collections": {
+    "listings": [
+      {
+        "id": "listing_seed_acta_mcp",
+        "slug": "vos-acta-execution-mcp",
+        "title": "VOS Acta Execution MCP Server",
+        "what_it_is": "MCP server",
+        "jurisdiction_code": "EU",
+        "notary_status": "SEALED_ACTIVE",
+        "risk_tier": "T1_MANDATORY"
+      },
+      {
+        "id": "listing_seed_radar",
+        "slug": "acta-radar-triage",
+        "title": "Acta Regulatory Readiness Radar",
+        "what_it_is": "Plugin",
+        "jurisdiction_code": "EU",
+        "notary_status": "SEALED_ACTIVE",
+        "risk_tier": "T2_GOVERNED"
+      }
+    ],
+    "sigils": [
+      {
+        "id": "sigil_seed_acta_mcp",
+        "slug": "vos-acta-execution-mcp",
+        "app_id": "vos-acta-execution-mcp",
+        "title": "VOS Acta Execution MCP",
+        "seal_id": "SEAL-STARTER-DEMO-001",
+        "seal_tier": "STANDARD_7_7",
+        "notary_status": "SEALED_ACTIVE",
+        "rfc8785_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "atlas": [
+      {
+        "id": "atlas_seed_art14",
+        "slug": "art14-human-oversight",
+        "title": "EU AI Act Art. 14 Human Oversight Control",
+        "risk_tier": "T1_MANDATORY",
+        "approval_state": "SEALED"
+      }
+    ]
+  },
+  "starterPlugins": [
+    { "packageName": "@vantages/acta-seals", "registryId": "r_wrlaqngqttpwu6wv" },
+    { "packageName": "@vantages/acta-radar", "registryId": "r_sp75zncsdaea6rh5" },
+    { "packageName": "@vantages/acta-remix", "registryId": "r_7l2mfthp4fus7pnx" },
+    { "packageName": "@vantages/acta-calculators", "registryId": "r_ent2fncidz5hik4m" },
+    { "packageName": "@vantages/acta-steward", "registryId": "r_ieznhgeueemaotfd" }
+  ]
+}

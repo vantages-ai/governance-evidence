@@ -1,0 +1,37 @@
+---
+import "../../styles/acta-kit.css";
+
+const lanes = [
+  { id: "NEEDS_REVIEWER_ART14", title: "Needs Article 14 Reviewer", note: "Role >= 40 human approval + Art. 4 check" },
+  { id: "WORKING", title: "Working Bounded Patch", note: "Autonomous candidate isolation" },
+  { id: "WAITING_ON_CI_7_7", title: "Waiting on checks 7/7", note: "verify-governance-evidence.mjs gate" },
+  { id: "READY_FOR_NOTARY_SEAL", title: "Ready for Seal / Counter-Sign", note: "Zero-debit RFC 8785 attestation" },
+];
+---
+
+<html lang="en" data-mode="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Remediation Bot 4-Lane Board | Evidence Site Kit</title>
+  </head>
+  <body class="acta-kit-shell">
+    <main class="acta-kit-container">
+      <section class="acta-kit-card">
+        <span class="acta-kit-mono" style="color:var(--kumo-brand);">CONTINUOUS REMEDIATION QUEUE (/bot)</span>
+        <h1 style="margin:0.4rem 0;">4-Lane Governance Remediation Board</h1>
+        <p style="color:var(--kumo-muted);">
+          Tracks VOIDED_ON_DRIFT alerts back to green checks 7/7 status without unreviewed auto-sealing.
+        </p>
+      </section>
+      <section class="acta-grid">
+        {lanes.map((lane) => (
+          <div class="acta-kit-card" data-lane={lane.id}>
+            <div class="acta-kit-mono" style="color:var(--kumo-brand);font-size:0.8rem;">{lane.id}</div>
+            <h2 style="margin:0.4rem 0;font-size:1.05rem;">{lane.title}</h2>
+            <p style="margin:0;color:var(--kumo-muted);font-size:0.9rem;">{lane.note}</p>
+          </div>
+        ))}
+      </section>
+    </main>
+  </body>
+</html>
